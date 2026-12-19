@@ -55,3 +55,11 @@ registry/**/*.html linguist-vendored
 examples/docs-reference-project/**/*.wav filter=lfs diff=lfs merge=lfs -text
 
 packages/cli/src/cloud/_gen/** linguist-generated=true
+
+# Horizon Pathways reel asset pack — PSD/PNG/video/font binaries go to LFS.
+horizon-pathways-reel-assets/**/*.psd filter=lfs diff=lfs merge=lfs -text
+horizon-pathways-reel-assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+horizon-pathways-reel-assets/**/*.mov filter=lfs diff=lfs merge=lfs -text
+horizon-pathways-reel-assets/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+horizon-pathways-reel-assets/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+horizon-pathways-reel-assets/**/*.woff2 filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Horizon Pathways – Reel asset sheet</title>
+    <style>
+      @font-face {
+        font-family: Montserrat;
+        font-weight: 500;
+        src: url(fonts/montserrat-latin-500-normal.woff2);
+      }
+      @font-face {
+        font-family: Montserrat;
+        font-weight: 600;
+        src: url(fonts/montserrat-latin-600-normal.woff2);
+      }
+      @font-face {
+        font-family: Montserrat;
+        font-weight: 700;
+        src: url(fonts/montserrat-latin-700-normal.woff2);
+      }
+      @font-face {
+        font-family: Montserrat;
+        font-weight: 800;
+        src: url(fonts/montserrat-latin-800-normal.woff2);
+      }
+      @font-face {
+        font-family: "Open Sans";
+        font-weight: 400;
+        src: url(fonts/open-sans-latin-400-normal.woff2);
+      }
+      @font-face {
+        font-family: "Open Sans";
+        font-weight: 600;
+        src: url(fonts/open-sans-latin-600-normal.woff2);
+      }
+      :root {
+        --navy: #1b2a4a;
+        --navy2: #111c33;
+        --gold: #e3a72f;
+        --white: #f7f5f0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        background: transparent;
+      }
+      body {
+        font-family: "Open Sans", sans-serif;
+        color: var(--white);
+      }
+      #stage {
+        position: relative;
+        overflow: hidden;
+      }
+      .abs {
+        position: absolute;
+      }
+      .h {
+        font-family: Montserrat, sans-serif;
+      }
+      .gold {
+        color: var(--gold);
+      }
+
+      /* backgrounds */
+      .bg-navy {
+        background: radial-gradient(
+          120% 70% at 50% 108%,
+          #3a3a4a 0%,
+          var(--navy) 42%,
+          var(--navy2) 100%
+        );
+      }
+      .sun {
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(227, 167, 47, 0.95) 0%,
+          rgba(227, 167, 47, 0.55) 30%,
+          rgba(227, 167, 47, 0.12) 58%,
+          rgba(227, 167, 47, 0) 72%
+        );
+      }
+      .horizon-line {
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          rgba(227, 167, 47, 0),
+          var(--gold) 30%,
+          var(--gold) 70%,
+          rgba(227, 167, 47, 0)
+        );
+      }
+
+      /* caption */
+      .cap {
+        left: 90px;
+        width: 870px;
+        top: 1000px;
+        height: 240px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .cap-box {
+        background: rgba(27, 42, 74, 0.94);
+        border-radius: 28px;
+        padding: 30px 40px 34px;
+        border-left: 10px solid var(--gold);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+        max-width: 870px;
+      }
+      .cap-box p {
+        font-family: Montserrat;
+        font-weight: 700;
+        font-size: 58px;
+        line-height: 1.16;
+        letter-spacing: -0.5px;
+        color: var(--white);
+        text-align: left;
+      }
+      .cap-box p .w {
+        display: inline-block;
+        white-space: pre;
+      }
+      .cap-box p .hl {
+        color: var(--gold);
+      }
+
+      /* cards */
+      .card {
+        background: rgba(27, 42, 74, 0.96);
+        border-radius: 32px;
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4);
+        border: 2px solid rgba(227, 167, 47, 0.35);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--gold);
+        color: var(--navy);
+        font-family: Montserrat;
+        font-weight: 800;
+        letter-spacing: 3px;
+        font-size: 26px;
+        padding: 12px 26px;
+        border-radius: 999px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+      }
+      .ico {
+        flex: 0 0 auto;
+        width: 84px;
+        height: 84px;
+        border-radius: 22px;
+        background: rgba(227, 167, 47, 0.14);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .ico svg {
+        width: 50px;
+        height: 50px;
+        stroke: var(--gold);
+        fill: none;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 22px;
+        background: var(--gold);
+        color: var(--navy);
+        font-family: Montserrat;
+        font-weight: 800;
+        font-size: 52px;
+        padding: 30px 56px;
+        border-radius: 999px;
+        box-shadow: 0 16px 44px rgba(227, 167, 47, 0.35);
+      }
+      .btn svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--navy);
+        stroke-width: 3.4;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script>
+      /* ---------- helpers ---------- */
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const ease = {
+        out: (t) => 1 - Math.pow(1 - t, 3),
+        inout: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
+        back: (t) => {
+          const c = 1.5;
+          return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2);
+        },
+      };
+      const p = (t, a, b, e = ease.out) => e(clamp((t - a) / (b - a)));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => [...document.querySelectorAll(s)];
+      function fx(el, o, y = 0, s = 1, x = 0) {
+        el.style.opacity = o;
+        el.style.transform = `translate(${x}px,${y}px) scale(${s})`;
+      }
+
+      /* ---------- icons ---------- */
+      const ICON = {
+        globe:
+          '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7.5 11 7.5 18S29 37 24 42c-5-5-7.5-11-7.5-18S19 11 24 6z"/></svg>',
+        cv: '<svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 22h14M18 29h14M18 36h8"/><path d="M30 37l3 3 6-7"/></svg>',
+        passport:
+          '<svg viewBox="0 0 48 48"><rect x="11" y="5" width="26" height="38" rx="3"/><circle cx="24" cy="20" r="6"/><path d="M18 20h12M24 14c2 2 2 10 0 12M24 14c-2 2-2 10 0 12M17 34h14"/></svg>',
+        shield:
+          '<svg viewBox="0 0 48 48"><path d="M24 5l15 6v11c0 10-6.5 17-15 21C15.5 39 9 32 9 22V11z"/><path d="M17 24l5 5 9-10"/></svg>',
+        cal: '<svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 6v8M32 6v8"/><path d="M15 27h4M22 27h4M29 27h4M15 33h4M22 33h4"/></svg>',
+        clock:
+          '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 13v11l8 5"/></svg>',
+        pin: '<svg viewBox="0 0 48 48"><path d="M24 43s14-12.5 14-23a14 14 0 0 0-28 0c0 10.5 14 23 14 23z"/><circle cx="24" cy="20" r="5"/></svg>',
+        arrow: '<svg viewBox="0 0 48 48"><path d="M10 24h28M28 14l10 10-10 10"/></svg>',
+        down: '<svg viewBox="0 0 48 48"><path d="M24 8v30M14 28l10 10 10-10"/></svg>',
+      };
+
+      /* ---------- logo ---------- */
+      // Final Horizon Pathways mark (generated by gen_logo.py): 8-ray sun rising over the horizon at the end of a road.
+      const MARK_INNER = `<g id="Mark"><path id="Rays" fill="#E3A72F" d="M47.83 113.74 L21.54 102.39 L50.17 101.97 Z M53.43 94.10 L33.48 73.55 L60.10 84.12 Z M66.12 78.10 L55.55 51.48 L76.10 71.43 Z M83.97 68.17 L84.39 39.54 L95.74 65.83 Z M104.26 65.83 L115.61 39.54 L116.03 68.17 Z M123.90 71.43 L144.45 51.48 L133.88 78.10 Z M139.90 84.12 L166.52 73.55 L146.57 94.10 Z M149.83 101.97 L178.46 102.39 L152.17 113.74 Z"/><path id="Sun" fill="#E3A72F" d="M56.00 118.00 C56.00 93.70 75.70 74.00 100.00 74.00 C124.30 74.00 144.00 93.70 144.00 118.00 Z"/><path id="Horizon" fill="#1B2A4A" d="M16.00 115.00 L184.00 115.00 L184.00 121.00 L16.00 121.00 Z"/><path id="Pathway" fill="#1B2A4A" d="M97.00 121.00 L103.00 121.00 L132.00 198.00 L68.00 198.00 Z"/><path id="Road" fill="#E3A72F" d="M99.44 128.00 L100.56 128.00 L100.79 134.00 L99.21 134.00 Z M98.83 144.00 L101.17 144.00 L101.62 156.00 L98.38 156.00 Z M97.93 168.00 L102.07 168.00 L102.82 188.00 L97.18 188.00 Z"/></g>`;
+      function mark(size, pathColor) {
+        return `<svg width="${size}" height="${(size * 175) / 180}" viewBox="10.00 30.00 180.00 175.00">${MARK_INNER.replace(/#1B2A4A/g, pathColor)}</svg>`;
+      }
+      function lockup(scale, textColor) {
+        const s = scale;
+        return `<div style="display:flex;align-items:center;gap:${22 * s}px">
+ ${mark(120 * s, textColor)}
+ <div class="h" style="line-height:1">
+  <div style="font-weight:800;font-size:${54 * s}px;letter-spacing:${6 * s}px;color:${textColor}">HORIZON</div>
+  <div style="font-weight:600;font-size:${36.5 * s}px;letter-spacing:${10.2 * s}px;color:#E3A72F;margin-top:${8 * s}px">PATHWAYS</div>
+ </div></div>`;
+      }
+
+      /* ---------- logo v2: a path rising over the horizon toward the sun ---------- */
+      function mark2(size, ring) {
+        const id = "c2" + size;
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">
+ <defs><clipPath id="${id}"><path d="M0 0H100V68Q50 58 0 68Z"/></clipPath></defs>
+ <circle cx="50" cy="50" r="44" fill="none" stroke="${ring}" stroke-width="5"/>
+ <circle cx="50" cy="73" r="23" fill="#E3A72F" clip-path="url(#${id})"/>
+ <path d="M12 67.5 Q50 58 88 67.5" fill="none" stroke="${ring}" stroke-width="4.5" stroke-linecap="round"/>
+ <path d="M22 50 Q34 24 62 25" fill="none" stroke="#E3A72F" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="7 6"/>
+ <path d="M57 18 L66.5 25 L57 32" fill="none" stroke="#E3A72F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      }
+      function lockup2(scale, textColor) {
+        const s = scale;
+        return `<div style="display:flex;align-items:center;gap:${24 * s}px">
+ ${mark2(110 * s, textColor)}
+ <div class="h" style="font-weight:700;font-size:${60 * s}px;letter-spacing:${-0.5 * s}px;color:${textColor};white-space:nowrap">Horizon <span style="color:#E3A72F">Pathways</span></div></div>`;
+      }
+
+      /* ---------- reusable scenes ---------- */
+      function bgHorizon(extra = "") {
+        return `<div class="abs bg-navy" style="inset:0"></div>
+ <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920" id="globeLines">
+  ${[0, 1, 2, 3, 4, 5].map((i) => `<ellipse cx="540" cy="1560" rx="${260 + i * 150}" ry="${90 + i * 52}" fill="none" stroke="rgba(247,245,240,${0.07 - i * 0.008})" stroke-width="2"/>`).join("")}
+  ${[-4, -3, -2, -1, 0, 1, 2, 3, 4].map((i) => `<line x1="540" y1="1560" x2="${540 + i * 420}" y2="1920" stroke="rgba(247,245,240,.05)" stroke-width="2"/>`).join("")}
+ </svg>
+ <div class="abs sun" id="sun" style="width:1400px;height:1400px;left:-160px;top:860px"></div>
+ <div class="abs horizon-line" style="left:0;width:1080px;top:1560px"></div>
+ <div class="abs ground" style="left:0;top:1561px;width:1080px;height:360px;background:linear-gradient(180deg,rgba(17,28,51,.55),rgba(17,28,51,.95))"></div>
+ ${extra}`;
+      }
+
+      function words(html) {
+        // split into word spans, keep <hl> groups
+        return html
+          .replace(/\[([^\]]+)\]/g, (_, g) =>
+            g
+              .split(" ")
+              .map((w) => `<span class="w hl">${w} </span>`)
+              .join(""),
+          )
+          .split(/(<span[^>]*>.*?<\/span>)/)
+          .map((seg) =>
+            seg.startsWith("<span")
+              ? seg
+              : seg
+                  .split(" ")
+                  .filter(Boolean)
+                  .map((w) => `<span class="w">${w} </span>`)
+                  .join(""),
+          )
+          .join("");
+      }
+
+      const CAPTIONS = [
+        "Ready to take your career [abroad?]",
+        "Meet [trusted international employers] from Canada, Australia & the Middle East.",
+        "Get a [free CV review] and learn the [visa steps.]",
+        "Learn how to [spot recruitment scams] before you apply.",
+        "Horizon Pathways Global Careers Fair 2027 · [January 23] · Metro Manila",
+        "Pre-register [for free.] Tap [Sign Up.]",
+      ];
+
+      function captionScene(i) {
+        return {
+          w: 1080,
+          h: 1920,
+          alpha: true,
+          dur: 3,
+          html: `<div class="abs cap"><div class="cap-box" id="cb"><p>${words(CAPTIONS[i])}</p></div></div>`,
+          seek(t) {
+            fx(
+              $("#cb"),
+              p(t, 0, 0.25),
+              lerp(40, 0, p(t, 0, 0.45)),
+              lerp(0.94, 1, p(t, 0, 0.45, ease.back)),
+            );
+            $$(".cap-box .w").forEach((w, j) => {
+              const a = 0.12 + j * 0.045;
+              fx(w, p(t, a, a + 0.3), lerp(18, 0, p(t, a, a + 0.35)));
+            });
+          },
+        };
+      }
+
+      const FEATURES = [
+        [
+          "globe",
+          'Meet employers from <b class="gold">Canada, Australia</b> &amp; the <b class="gold">Middle East</b>',
+        ],
+        ["cv", '<b class="gold">Free CV review</b> with career advisers'],
+        ["passport", 'Short talks on <b class="gold">visa &amp; work permit</b> steps'],
+        ["shield", 'Tips to <b class="gold">spot recruitment scams</b>'],
+      ];
+      const featRow = (
+        f,
+        i,
+      ) => `<div class="row frow" style="margin-top:${i ? 34 : 0}px"><div class="ico">${ICON[f[0]]}</div>
+ <div style="font-size:38px;line-height:1.28;font-weight:600">${f[1]}</div></div>`;
+
+      function detailsCard() {
+        return `<div class="abs card" id="dc" style="left:110px;top:400px;width:860px;padding:56px 60px 52px">
+ <div class="chip" id="dchip">FREE ENTRY</div>
+ <div class="h" id="dt1" style="font-weight:600;font-size:34px;letter-spacing:4px;margin-top:38px;color:var(--gold)">HORIZON PATHWAYS</div>
+ <div class="h" id="dt2" style="font-weight:800;font-size:76px;line-height:1.04;margin-top:10px;letter-spacing:-1px">Global Careers<br>Fair 2027</div>
+ <div style="height:2px;background:rgba(227,167,47,.4);margin:40px 0 38px"></div>
+ <div class="row drow"><div class="ico">${ICON.cal}</div><div class="h" style="font-weight:700;font-size:40px">Saturday, January 23, 2027</div></div>
+ <div class="row drow" style="margin-top:26px"><div class="ico">${ICON.clock}</div><div class="h" style="font-weight:700;font-size:40px">10:00 AM – 5:00 PM</div></div>
+ <div class="row drow" style="margin-top:26px"><div class="ico">${ICON.pin}</div><div><div class="h" style="font-weight:700;font-size:40px">Metro Manila</div>
+  <div style="font-size:25px;opacity:.75;margin-top:4px">Full venue details on the registration page</div></div></div>
+</div>`;
+      }
+      function seekDetails(t, d = 0) {
+        fx(
+          $("#dc"),
+          p(t, d, d + 0.35),
+          lerp(60, 0, p(t, d, d + 0.55)),
+          lerp(0.96, 1, p(t, d, d + 0.55)),
+        );
+        fx(
+          $("#dchip"),
+          p(t, d + 0.25, d + 0.5),
+          0,
+          lerp(0.6, 1, p(t, d + 0.25, d + 0.6, ease.back)),
+        );
+        fx($("#dt1"), p(t, d + 0.35, d + 0.65), lerp(20, 0, p(t, d + 0.35, d + 0.7)));
+        fx($("#dt2"), p(t, d + 0.45, d + 0.8), lerp(24, 0, p(t, d + 0.45, d + 0.85)));
+        $$(".drow").forEach((r, j) => {
+          const a = d + 0.8 + j * 0.18;
+          fx(r, p(t, a, a + 0.35), 0, 1, lerp(-40, 0, p(t, a, a + 0.45)));
+        });
+      }
+
+      function sunRise(t, from = 980, to = 860) {
+        const s = $("#sun");
+        s.style.transform = `translateY(${lerp(from - to, 0, p(t, 0, 1.6, ease.inout))}px) scale(${1 + 0.02 * Math.sin(t * 2)})`;
+      }
+
+      /* ---------- asset registry ---------- */
+      const A = {};
+      // brand
+      A.logo_lockup_on_dark = {
+        w: 900,
+        h: 260,
+        alpha: true,
+        html: `<div class="abs" style="left:30px;top:40px">${lockup(1.25, "#F7F5F0")}</div>`,
+      };
+      A.logo_lockup_on_light = {
+        w: 900,
+        h: 260,
+        alpha: true,
+        html: `<div class="abs" style="left:30px;top:40px">${lockup(1.25, "#1B2A4A")}</div>`,
+      };
+      A.logo_mark_on_dark = {
+        w: 400,
+        h: 400,
+        alpha: true,
+        html: `<div class="abs" style="left:0;top:0">${mark(400, "#F7F5F0")}</div>`,
+      };
+      A.logo_mark_on_light = {
+        w: 400,
+        h: 400,
+        alpha: true,
+        html: `<div class="abs" style="left:0;top:0">${mark(400, "#1B2A4A")}</div>`,
+      };
+      A.logo_corner_bug = {
+        w: 1080,
+        h: 1920,
+        alpha: true,
+        html: `<div class="abs" style="left:70px;top:250px;padding:16px 26px 16px 18px;background:rgba(27,42,74,.82);border-radius:20px">${lockup(0.5, "#F7F5F0")}</div>`,
+      };
+      // backgrounds
+      A.bg_navy_horizon = { w: 1080, h: 1920, alpha: false, html: bgHorizon() };
+      A.bg_navy_plain = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        html: `<div class="abs" style="inset:0;background:linear-gradient(170deg,#22345a,var(--navy) 45%,var(--navy2))"></div>`,
+      };
+      A.bg_soft_white = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        html: `<div class="abs" style="inset:0;background:var(--white)"></div>
+ <div class="abs sun" style="width:1300px;height:1300px;left:-110px;top:1000px;opacity:.45"></div>
+ <div class="abs horizon-line" style="left:0;width:1080px;top:1640px;opacity:.6"></div>`,
+      };
+      A.bg_navy_horizon_loop = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        dur: 8,
+        html: bgHorizon(),
+        seek(t) {
+          const a = (t / 8) * Math.PI * 2;
+          $("#sun").style.transform = `scale(${1 + 0.035 * Math.sin(a)})`;
+          $("#sun").style.opacity = 0.85 + 0.15 * Math.sin(a);
+          $("#globeLines").style.transform = `translateY(${6 * Math.sin(a)}px)`;
+        },
+      };
+      // captions
+      CAPTIONS.forEach((_, i) => {
+        A[`caption_0${i + 1}`] = captionScene(i);
+      });
+      // graphics (transparent)
+      A.event_details_card = {
+        w: 1080,
+        h: 1920,
+        alpha: true,
+        dur: 2.2,
+        html: detailsCard(),
+        seek: (t) => seekDetails(t),
+      };
+      A.features_list = {
+        w: 1080,
+        h: 1920,
+        alpha: true,
+        dur: 3,
+        html: `<div class="abs card" id="fl" style="left:90px;top:460px;width:900px;padding:54px 54px 58px">
+  <div class="h" style="font-weight:800;font-size:30px;letter-spacing:5px;color:var(--gold);margin-bottom:40px">WHAT TO EXPECT</div>
+  ${FEATURES.map(featRow).join("")}</div>`,
+        seek(t) {
+          fx($("#fl"), p(t, 0, 0.35), lerp(50, 0, p(t, 0, 0.5)));
+          $$(".frow").forEach((r, j) => {
+            const a = 0.35 + j * 0.32;
+            fx(r, p(t, a, a + 0.35), 0, 1, lerp(-50, 0, p(t, a, a + 0.45)));
+          });
+        },
+      };
+      FEATURES.forEach((f, i) => {
+        A[`feature_card_0${i + 1}`] = {
+          w: 1080,
+          h: 1920,
+          alpha: true,
+          dur: 1,
+          html: `<div class="abs card" id="fc" style="left:90px;top:900px;width:900px;padding:40px 46px">${featRow(f, 0)}</div>`,
+          seek(t) {
+            fx(
+              $("#fc"),
+              p(t, 0, 0.3),
+              lerp(50, 0, p(t, 0, 0.5)),
+              lerp(0.95, 1, p(t, 0, 0.5, ease.back)),
+            );
+          },
+        };
+      });
+      A.badge_free_entry = {
+        w: 520,
+        h: 140,
+        alpha: true,
+        html: `<div class="abs" style="left:20px;top:20px"><div class="chip" style="font-size:40px;padding:22px 44px">FREE ENTRY</div></div>`,
+      };
+      A.badge_date = {
+        w: 640,
+        h: 300,
+        alpha: true,
+        html: `<div class="abs card" style="left:20px;top:20px;width:600px;height:260px;display:flex;align-items:center;gap:34px;padding:0 44px">
+ <div style="text-align:center;background:var(--gold);color:var(--navy);border-radius:22px;width:160px;padding:16px 0" class="h">
+  <div style="font-weight:800;font-size:30px;letter-spacing:4px">JAN</div><div style="font-weight:800;font-size:84px;line-height:.95">23</div></div>
+ <div class="h"><div style="font-weight:800;font-size:44px">Saturday, 2027</div><div style="font-weight:600;font-size:34px;color:var(--gold);margin-top:8px">10 AM – 5 PM</div>
+ <div style="font-family:'Open Sans';font-size:28px;margin-top:8px;opacity:.85">Metro Manila</div></div></div>`,
+      };
+      A.cta_signup_button = {
+        w: 1080,
+        h: 1920,
+        alpha: true,
+        dur: 2,
+        html: `<div class="abs" style="left:0;width:1080px;top:1080px;display:flex;justify-content:center"><div class="btn" id="b">Pre-register free ${ICON.arrow}</div></div>`,
+        seek(t) {
+          const s =
+            t < 0.5
+              ? lerp(0.6, 1, p(t, 0, 0.5, ease.back))
+              : 1 + 0.04 * Math.sin(((t - 0.5) / 1.5) * Math.PI * 2);
+          fx($("#b"), p(t, 0, 0.2), 0, s);
+        },
+      };
+      // full-frame cards (opaque)
+      A.card_01_intro = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        dur: 3.5,
+        html: bgHorizon(`
+ <div class="abs" id="lg" style="left:90px;top:270px">${lockup(0.62, "#F7F5F0")}</div>
+ <div class="abs h" id="t1" style="left:90px;top:560px;width:900px;font-weight:600;font-size:40px;letter-spacing:6px;color:var(--gold)">GLOBAL CAREERS FAIR 2027</div>
+ <div class="abs h" id="t2" style="left:90px;top:640px;width:900px;font-weight:800;font-size:118px;line-height:1.02;letter-spacing:-2px">Ready to take your career <span class="gold">abroad?</span></div>
+ <div class="abs" id="t3" style="left:90px;top:1100px;width:880px;font-size:40px;line-height:1.4;opacity:.9">Meet trusted international employers — all in one day, for free.</div>`),
+        seek(t) {
+          sunRise(t);
+          fx($("#lg"), p(t, 0.1, 0.5), lerp(-20, 0, p(t, 0.1, 0.6)));
+          fx($("#t1"), p(t, 0.35, 0.7), lerp(20, 0, p(t, 0.35, 0.75)));
+          fx($("#t2"), p(t, 0.5, 0.95), lerp(50, 0, p(t, 0.5, 1.05)));
+          fx($("#t3"), p(t, 1.1, 1.5), lerp(20, 0, p(t, 1.1, 1.6)));
+        },
+      };
+      A.card_02_details = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        dur: 4,
+        html: bgHorizon(
+          `<div class="abs" style="left:90px;top:270px">${lockup(0.5, "#F7F5F0")}</div>` +
+            detailsCard(),
+        ),
+        seek(t) {
+          sunRise(t, 900, 860);
+          seekDetails(t, 0.2);
+        },
+      };
+      A.card_03_endcard = {
+        w: 1080,
+        h: 1920,
+        alpha: false,
+        dur: 4,
+        html: bgHorizon(`
+ <div class="abs" id="elg" style="left:0;width:1080px;top:300px;display:flex;justify-content:center">${lockup(0.85, "#F7F5F0")}</div>
+ <div class="abs h" id="e1" style="left:90px;width:900px;top:600px;text-align:center;font-weight:800;font-size:104px;line-height:1.04;letter-spacing:-2px">Pre-register<br><span class="gold">for free</span></div>
+ <div class="abs" id="e2" style="left:90px;width:900px;top:860px;text-align:center;font-size:38px;line-height:1.45;opacity:.92">Global Careers Fair 2027<br><b>Sat, January 23 · 10 AM–5 PM · Metro Manila</b></div>
+ <div class="abs" id="e3" style="left:0;width:1080px;top:1040px;display:flex;justify-content:center"><div class="btn">Tap Sign Up ${ICON.down}</div></div>`),
+        seek(t) {
+          sunRise(t, 920, 860);
+          fx($("#elg"), p(t, 0.1, 0.5), lerp(-20, 0, p(t, 0.1, 0.6)));
+          fx($("#e1"), p(t, 0.35, 0.8), lerp(40, 0, p(t, 0.35, 0.9)));
+          fx($("#e2"), p(t, 0.8, 1.2), lerp(20, 0, p(t, 0.8, 1.3)));
+          const s =
+            t < 1.6
+              ? lerp(0.6, 1, p(t, 1.1, 1.6, ease.back))
+              : 1 + 0.04 * Math.sin(((t - 1.6) / 1.2) * Math.PI * 2);
+          fx($("#e3"), p(t, 1.1, 1.3), 0, s);
+        },
+      };
+      // guide
+      A.safe_zone_guide = {
+        w: 1080,
+        h: 1920,
+        alpha: true,
+        html: `
+ <div class="abs" style="left:0;top:0;width:1080px;height:250px;background:rgba(255,40,80,.35)"></div>
+ <div class="abs" style="left:0;top:1250px;width:1080px;height:670px;background:rgba(255,40,80,.35)"></div>
+ <div class="abs" style="left:0;top:250px;width:70px;height:1000px;background:rgba(255,40,80,.22)"></div>
+ <div class="abs" style="left:960px;top:250px;width:120px;height:1000px;background:rgba(255,40,80,.22)"></div>
+ <div class="abs" style="left:70px;top:250px;width:890px;height:1000px;border:4px dashed #39ff9c"></div>
+ <div class="abs h" style="left:90px;top:120px;font-weight:700;font-size:34px;color:#fff">TOP UI — keep clear (250 px)</div>
+ <div class="abs h" style="left:90px;top:1300px;font-weight:700;font-size:34px;color:#fff;width:860px">BOTTOM UI — caption, profile, Sign Up button (670 px). Keep text above this line.</div>
+ <div class="abs h" style="left:90px;top:270px;font-weight:700;font-size:30px;color:#39ff9c">TEXT SAFE AREA 890 × 1000</div>
+ <div class="abs h" style="left:968px;top:700px;font-weight:700;font-size:24px;color:#fff;width:100px;text-align:center">like / share icons</div>`,
+      };
+
+      /* ---------- mount ---------- */
+      const name = new URLSearchParams(location.search).get("asset");
+      window.ASSETS = Object.fromEntries(
+        Object.entries(A).map(([k, v]) => [k, { w: v.w, h: v.h, alpha: v.alpha, dur: v.dur || 0 }]),
+      );
+      if (name) {
+        const a = A[name];
+        const st = $("#stage");
+        st.style.width = a.w + "px";
+        st.style.height = a.h + "px";
+        st.innerHTML = a.html;
+        window.seek = (t) => {
+          a.seek && a.seek(t);
+        };
+        window.seek(a.dur ? a.dur : 0);
+      }
+    </script>
+  </body>
+</html>
